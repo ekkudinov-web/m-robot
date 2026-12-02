@@ -29,6 +29,11 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # По умолчанию action ставит "tools platform-tools", но устаревшего
+          # пакета "tools" в репозитории SDK больше нет: sdkmanager завершается
+          # с кодом 1, и шаг падает (так падали все сборки с 05.10.2026).
+          packages: platform-tools
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Сетевая политика приложения.
+
+  1. Доверяем системным корневым сертификатам Android (как раньше).
+  2. Дополнительно доверяем корневому сертификату НУЦ Минцифры
+     и двум выпускающим (2022 и 2024) — на них с августа 2026
+     работает T-Invest API (invest-public-api.tinkoff.ru и sandbox).
+     Доверие действует ТОЛЬКО внутри этого приложения, в ОС ничего
+     не ставится.
+  3. Пользовательские сертификаты ОС (src="user") намеренно
+     НЕ подключены — это защита от MITM.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/russian_trusted_root_ca" />
+            <certificates src="@raw/russian_trusted_sub_ca" />
+            <certificates src="@raw/russian_trusted_sub_ca_2024" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
